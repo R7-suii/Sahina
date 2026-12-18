@@ -1,0 +1,209 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #030006;
+  color: white;
+  font-family: monospace;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pixel background text */
+
+.pixel-background {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.pixel-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff168c;
+  opacity: 0.15;
+  font-size: clamp(9px, 2vw, 18px);
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px #a00055, -2px -2px #a00055;
+  white-space: nowrap;
+  image-rendering: pixelated;
+  animation: flicker 3s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.08; }
+  to { opacity: 0.22; }
+}
+
+/* Flower */
+
+.flower {
+  position: relative;
+  width: 220px;
+  height: 340px;
+  margin-top: 60px;
+}
+
+.bloom {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: 0;
+  left: 20px;
+  transform: scale(0);
+  transform-origin: bottom center;
+  animation: bloom 2s ease-out forwards;
+}
+
+@keyframes bloom {
+  to { transform: scale(1); }
+}
+
+.petal {
+  position: absolute;
+  width: 75px;
+  height: 110px;
+  left: 52px;
+  top: 0;
+  background: linear-gradient(135deg, #ffb4e0, #ff168c, #bd006c);
+  border-radius: 50% 50% 35% 35%;
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 20px #ff168c;
+}
+
+.p1 { transform: rotate(0deg); }
+.p2 { transform: rotate(60deg); }
+.p3 { transform: rotate(120deg); }
+.p4 { transform: rotate(180deg); }
+.p5 { transform: rotate(240deg); }
+.p6 { transform: rotate(300deg); }
+
+.center {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  background: radial-gradient(circle, #fff7a0, #ffb400);
+  border-radius: 50%;
+  top: 72px;
+  left: 71px;
+  box-shadow: 0 0 25px #ffeb75;
+}
+
+/* Stem and leaves */
+
+.stem {
+  position: absolute;
+  width: 9px;
+  height: 205px;
+  background: linear-gradient(90deg, #4b9e14, #c1ff42);
+  border-radius: 50%;
+  left: 105px;
+  top: 135px;
+}
+
+.leaf {
+  position: absolute;
+  width: 75px;
+  height: 38px;
+  background: linear-gradient(135deg, #baff35, #248c17);
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 0 12px #75ff28;
+}
+
+.leaf-left {
+  left: 40px;
+  top: 225px;
+  transform: rotate(15deg);
+}
+
+.leaf-right {
+  left: 110px;
+  top: 270px;
+  transform: rotate(75deg);
+}
+
+.ground {
+  width: 220px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff168c;
+  box-shadow: 0 0 25px 10px #ff168c;
+  margin-top: -8px;
+}
+
+h1 {
+  margin-top: 35px;
+  color: #ff8bc8;
+  font-size: clamp(20px, 5vw, 32px);
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #ff168c, 0 0 25px #ff168c;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  margin-top: 15px;
+  color: #ffc4e4;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 25px #ff168c, 0 0 40px #ff168c; }
+}
+
+/* Floating particles */
+
+.petal-particle {
+  position: fixed;
+  top: -30px;
+  width: 12px;
+  height: 18px;
+  background: #ff48a5;
+  border-radius: 80% 0 80% 0;
+  box-shadow: 0 0 12px #ff168c;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(100px, 110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.star {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff168c;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.8); }
+}
